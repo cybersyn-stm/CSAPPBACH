@@ -1,0 +1,3 @@
+unistd.h是C和C 程序设计语言中提供POSIX操作系统API访问功能的头文件，由POSIX.1标准定义，适用于Unix、Mac OS X、Linux等遵循该标准的系统。在HarmonyOS中由UTILS模块实现，主要提供与进程操作相关的函数和数据结构 [1]。
+该头文件包含宏定义和函数接口两大部分：宏部分定义了标准文件描述符（STDIN_FILENO等）、文件定位常量（SEEK_SET等）及文件访问权限标识（F_OK等）；函数部分涵盖进程控制（fork、exec系列）、文件操作（read、write、close）、目录管理（chdir、getcwd）、权限检查（access）、用户组操作（getgroups、setgroups等）以及系统配置（pathconf）等功能模块 [1]。
+其最初作为POSIX标准的核心组件被引入类Unix系统，通过封装系统调用实现操作系统功能。Windows平台下的Cygwin和

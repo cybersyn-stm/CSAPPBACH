@@ -1,0 +1,146 @@
+
+exe:     file format elf64-littleriscv
+
+
+Disassembly of section .plt:
+
+00000000000103b0 <_PROCEDURE_LINKAGE_TABLE_>:
+   103b0:	97 23 00 00 33 03 c3 41 03 be 83 c5 13 03 43 fd     .#..3..A......C.
+   103c0:	93 82 83 c5 13 53 13 00 83 b2 82 00 67 00 0e 00     .....S......g...
+
+00000000000103d0 <_init@plt>:
+   103d0:	00002e17          	auipc	t3,0x2
+   103d4:	c48e3e03          	ld	t3,-952(t3) # 12018 <_init>
+   103d8:	000e0367          	jalr	t1,t3
+   103dc:	00000013          	nop
+
+00000000000103e0 <__deregister_frame_info@plt>:
+   103e0:	00002e17          	auipc	t3,0x2
+   103e4:	c40e3e03          	ld	t3,-960(t3) # 12020 <__deregister_frame_info>
+   103e8:	000e0367          	jalr	t1,t3
+   103ec:	00000013          	nop
+
+00000000000103f0 <_fini@plt>:
+   103f0:	00002e17          	auipc	t3,0x2
+   103f4:	c38e3e03          	ld	t3,-968(t3) # 12028 <_fini>
+   103f8:	000e0367          	jalr	t1,t3
+   103fc:	00000013          	nop
+
+0000000000010400 <__libc_start_main@plt>:
+   10400:	00002e17          	auipc	t3,0x2
+   10404:	c30e3e03          	ld	t3,-976(t3) # 12030 <__libc_start_main>
+   10408:	000e0367          	jalr	t1,t3
+   1040c:	00000013          	nop
+
+0000000000010410 <__register_frame_info@plt>:
+   10410:	00002e17          	auipc	t3,0x2
+   10414:	c28e3e03          	ld	t3,-984(t3) # 12038 <__register_frame_info>
+   10418:	000e0367          	jalr	t1,t3
+   1041c:	00000013          	nop
+
+Disassembly of section .text:
+
+0000000000010420 <_start>:
+   10420:	00002197          	auipc	gp,0x2
+   10424:	3e018193          	addi	gp,gp,992 # 12800 <__global_pointer$>
+   10428:	850a                	mv	a0,sp
+   1042a:	00002597          	auipc	a1,0x2
+   1042e:	a2658593          	addi	a1,a1,-1498 # 11e50 <_DYNAMIC>
+   10432:	ff017113          	andi	sp,sp,-16
+   10436:	a029                	j	10440 <_start_c>
+	...
+
+0000000000010440 <_start_c>:
+   10440:	862a                	mv	a2,a0
+   10442:	5886458b          	lwia	a1,(a2),8,0
+   10446:	4781                	li	a5,0
+   10448:	00000717          	auipc	a4,0x0
+   1044c:	fa870713          	addi	a4,a4,-88 # 103f0 <_fini@plt>
+   10450:	00000697          	auipc	a3,0x0
+   10454:	f8068693          	addi	a3,a3,-128 # 103d0 <_init@plt>
+   10458:	00000517          	auipc	a0,0x0
+   1045c:	0d450513          	addi	a0,a0,212 # 1052c <main>
+   10460:	b745                	j	10400 <__libc_start_main@plt>
+	...
+
+0000000000010470 <deregister_tm_clones>:
+   10470:	00002517          	auipc	a0,0x2
+   10474:	b9850513          	addi	a0,a0,-1128 # 12008 <__TMC_END__>
+   10478:	00002797          	auipc	a5,0x2
+   1047c:	b9078793          	addi	a5,a5,-1136 # 12008 <__TMC_END__>
+   10480:	00a78663          	beq	a5,a0,1048c <deregister_tm_clones+0x1c>
+   10484:	00000793          	li	a5,0
+   10488:	c391                	beqz	a5,1048c <deregister_tm_clones+0x1c>
+   1048a:	8782                	jr	a5
+   1048c:	8082                	ret
+   1048e:	0001                	nop
+
+0000000000010490 <register_tm_clones>:
+   10490:	00002517          	auipc	a0,0x2
+   10494:	b7850513          	addi	a0,a0,-1160 # 12008 <__TMC_END__>
+   10498:	00002597          	auipc	a1,0x2
+   1049c:	b7058593          	addi	a1,a1,-1168 # 12008 <__TMC_END__>
+   104a0:	8d89                	sub	a1,a1,a0
+   104a2:	4035d793          	srai	a5,a1,0x3
+   104a6:	91fd                	srli	a1,a1,0x3f
+   104a8:	95be                	add	a1,a1,a5
+   104aa:	8585                	srai	a1,a1,0x1
+   104ac:	c591                	beqz	a1,104b8 <register_tm_clones+0x28>
+   104ae:	00000793          	li	a5,0
+   104b2:	c399                	beqz	a5,104b8 <register_tm_clones+0x28>
+   104b4:	8782                	jr	a5
+   104b6:	0001                	nop
+   104b8:	8082                	ret
+   104ba:	00000013          	nop
+   104be:	0001                	nop
+
+00000000000104c0 <__do_global_dtors_aux>:
+   104c0:	1141                	addi	sp,sp,-16
+   104c2:	e022                	sd	s0,0(sp)
+   104c4:	84818413          	addi	s0,gp,-1976 # 12048 <completed.1>
+   104c8:	00044783          	lbu	a5,0(s0)
+   104cc:	e406                	sd	ra,8(sp)
+   104ce:	e38d                	bnez	a5,104f0 <__do_global_dtors_aux+0x30>
+   104d0:	fa1ff0ef          	jal	ra,10470 <deregister_tm_clones>
+   104d4:	00000793          	li	a5,0
+   104d8:	cb89                	beqz	a5,104ea <__do_global_dtors_aux+0x2a>
+   104da:	00000517          	auipc	a0,0x0
+   104de:	06250513          	addi	a0,a0,98 # 1053c <__FRAME_END__>
+   104e2:	00000097          	auipc	ra,0x0
+   104e6:	000000e7          	jalr	zero # 0 <_PROCEDURE_LINKAGE_TABLE_-0x103b0>
+   104ea:	4785                	li	a5,1
+   104ec:	00f40023          	sb	a5,0(s0)
+   104f0:	60a2                	ld	ra,8(sp)
+   104f2:	6402                	ld	s0,0(sp)
+   104f4:	0141                	addi	sp,sp,16
+   104f6:	8082                	ret
+   104f8:	00000013          	nop
+   104fc:	00000013          	nop
+
+0000000000010500 <frame_dummy>:
+   10500:	00000793          	li	a5,0
+   10504:	c385                	beqz	a5,10524 <frame_dummy+0x24>
+   10506:	1141                	addi	sp,sp,-16
+   10508:	85018593          	addi	a1,gp,-1968 # 12050 <object.0>
+   1050c:	00000517          	auipc	a0,0x0
+   10510:	03050513          	addi	a0,a0,48 # 1053c <__FRAME_END__>
+   10514:	e406                	sd	ra,8(sp)
+   10516:	00000097          	auipc	ra,0x0
+   1051a:	000000e7          	jalr	zero # 0 <_PROCEDURE_LINKAGE_TABLE_-0x103b0>
+   1051e:	60a2                	ld	ra,8(sp)
+   10520:	0141                	addi	sp,sp,16
+   10522:	b7bd                	j	10490 <register_tm_clones>
+   10524:	b7b5                	j	10490 <register_tm_clones>
+   10526:	0000                	unimp
+   10528:	0000                	unimp
+	...
+
+000000000001052c <main>:
+   1052c:	1141                	addi	sp,sp,-16
+   1052e:	e422                	sd	s0,8(sp)
+   10530:	0800                	addi	s0,sp,16
+   10532:	4781                	li	a5,0
+   10534:	853e                	mv	a0,a5
+   10536:	6422                	ld	s0,8(sp)
+   10538:	0141                	addi	sp,sp,16
+   1053a:	8082                	ret

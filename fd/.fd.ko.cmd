@@ -1,0 +1,1 @@
+cmd_/home/cybersyn/unix_system/fd/./fd.ko := /home/cybersyn/sdk/duo-buildroot-sdk-v2/host-tools/gcc/riscv64-linux-musl-x86_64/bin/riscv64-unknown-linux-musl-ld -r -melf64lriscv --build-id=sha1  -T scripts/module.lds -o /home/cybersyn/unix_system/fd/./fd.ko /home/cybersyn/unix_system/fd/./fd.o /home/cybersyn/unix_system/fd/./fd.mod.o;  true

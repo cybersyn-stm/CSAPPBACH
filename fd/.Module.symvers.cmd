@@ -1,0 +1,1 @@
+cmd_/home/cybersyn/unix_system/fd/Module.symvers := sed 's/ko$$/o/' /home/cybersyn/unix_system/fd/modules.order | scripts/mod/modpost     -o /home/cybersyn/unix_system/fd/Module.symvers -e -i Module.symvers   -T -

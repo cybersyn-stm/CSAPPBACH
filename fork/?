@@ -1,0 +1,3 @@
+[hello]argv[1] = linus?
+[hello]Hello!linus?!
+[fork-parent]Child process finish
