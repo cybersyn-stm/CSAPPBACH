@@ -1,0 +1,14 @@
+#include <stdio.h>
+#include <string.h>
+
+void printf_float(float f) {
+    unsigned u32_f;
+    memcpy(&u32_f, &f, sizeof(float));
+    printf("float hex = 0x%x, bit = %b\n", u32_f, u32_f);
+    printf("float exp = 0x%11b, frac = 0x%52b", u32_f, u32_f);
+}
+
+int main(void) {
+    float f = 10086.0;
+    printf_float(f);
+}
