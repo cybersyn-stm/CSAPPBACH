@@ -25,6 +25,6 @@ void printf_float(float f) {
 }
 
 int main(void) {
-    float f = 1086.932;
+    float f = 7.0;
     printf_float(f);
 }
